@@ -1,0 +1,8 @@
+<!DOCTYPE html> <html> <head><title>Communication
+BD</title> </head> <body
+style="text-align:center;background:#eaf2f8">
+<h1>Communication Communication BD</h1>
+<p>বন্ধুদের সাথে যুক্ত থাকুন</p>
+<button onclick="alert('Welcome!')">শুরু করুন</button>
+</body>
+</html>
