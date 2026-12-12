@@ -1,8 +1,175 @@
-<!DOCTYPE html> <html> <head><title>Communication
-BD</title> </head> <body
-style="text-align:center;background:#eaf2f8">
-<h1>Communication Communication BD</h1>
-<p>বন্ধুদের সাথে যুক্ত থাকুন</p>
-<button onclick="alert('Welcome!')">শুরু করুন</button>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication BD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f0f2f5}
+.top{background:#fff;display:flex;align-items:center;gap:10px;padding:8px 10px;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px #ccc}
+.logo{width:40px;height:40px;background:#1877f2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.search{flex:1;background:#f0f2f5;border-radius:20px;padding:9px 12px;border:none;outline:none}
+.iconbtn{width:38px;height:38px;border-radius:50%;background:#e4e6eb;border:none;font-size:18px;cursor:pointer;position:relative}
+.badge{position:absolute;top:-4px;right:-4px;background:red;color:#fff;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.wrap{display:flex;max-width:1100px;margin:10px auto;gap:12px;padding:0 8px}
+.left,.right{width:240px;background:#fff;border-radius:10px;padding:12px;height:fit-content}
+.center{flex:1}
+.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #ddd}
+.storyRow{display:flex;gap:8px;overflow:auto}
+.story{min-width:100px;height:160px;border-radius:10px;background-size:cover;background-position:center;position:relative;color:#fff;padding:8px;display:flex;align-items:flex-end;font-weight:bold;cursor:pointer}
+.story span{background:rgba(0,0,0,.5);padding:3px 6px;border-radius:10px;font-size:12px}
+.postInput{width:100%;border:none;background:#f0f2f5;border-radius:20px;padding:10px;margin:8px 0;outline:none}
+.btn{padding:8px 14px;border:none;border-radius:20px;cursor:pointer;font-weight:bold}
+.btnBlue{background:#1877f2;color:#fff}
+.btnGray{background:#e4e6eb}
+.postHead{display:flex;gap:8px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px}
+.postImg{width:100%;border-radius:10px;margin:8px 0;max-height:300px;object-fit:cover}
+.actions{display:flex;justify-content:space-around;border-top:1px solid #eee;margin-top:8px;padding-top:8px}
+.actions button{border:none;background:none;font-size:14px;cursor:pointer}
+.followRow{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.notif{padding:8px;border-bottom:1px solid #eee;font-size:14px}
+.chatBox{position:fixed;bottom:0;right:10px;width:300px;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 0 10px #aaa;display:none;flex-direction:column}
+.chatHead{background:#1877f2;color:#fff;padding:10px;border-radius:10px 10px 0 0;display:flex;justify-content:space-between}
+.chatMsgs{height:220px;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.msg{background:#e4e6eb;padding:7px 10px;border-radius:15px;max-width:80%;font-size:14px}
+.msg.me{background:#1877f2;color:#fff;align-self:flex-end}
+.chatInput{display:flex;padding:6px;gap:5px}
+.chatInput input{flex:1;border:1px solid #ddd;border-radius:20px;padding:8px;outline:none}
+@media(max-width:800px){.left,.right{display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="logo">C</div>
+<input class="search" placeholder="Communication BD তে খুঁজুন">
+<button class="iconbtn" onclick="showNotif()">🔔<span class="badge" id="notifCount">3</span></button>
+<button class="iconbtn" onclick="toggleChat('Hridoy')">💬</button>
+<button class="iconbtn">👤</button>
+</div>
+
+<div class="wrap">
+<div class="left">
+<h3>👤 Hridoy Hasan</h3><p style="color:#666;font-size:13px;margin:6px 0">Khulna, Bangladesh</p>
+<p>🏠 Home</p><p>👥 Friends</p><p>📺 Watch</p><p>🏪 Marketplace</p><p>🎮 Gaming</p><hr style="margin:10px 0">
+<h4>তোমার শর্টকাট</h4><p>⭐ Communication BD Group</p><p>⭐ Khulna Friends</p>
+</div>
+
+<div class="center">
+<div class="card">
+<div class="storyRow" id="stories"></div>
+</div>
+
+<div class="card">
+<div style="display:flex;gap:8px"><div class="avatar">H</div><input class="postInput" id="postText" placeholder="Hridoy, তুমি কি ভাবছো?"></div>
+<input type="file" id="postImgInput" accept="image/*" style="font-size:12px">
+<button class="btn btnBlue" style="width:100%;margin-top:8px" onclick="addPost()">Post করো</button>
+</div>
+
+<div id="feed"></div>
+</div>
+
+<div class="right">
+<div class="card"><h3>🔔 Notifications</h3><div id="notifList"></div></div>
+<div class="card"><h3>👥 Follow করার মতো</h3><div id="suggest"></div></div>
+<div class="card"><h3>💬 Active Chat</h3><div id="chatList"></div></div>
+</div>
+</div>
+
+<div class="chatBox" id="chatBox">
+<div class="chatHead"><span id="chatName">Chat</span><span onclick="document.getElementById('chatBox').style.display='none'" style="cursor:pointer">✕</span></div>
+<div class="chatMsgs" id="chatMsgs"></div>
+<div class="chatInput"><input id="chatInput" placeholder="মেসেজ লিখো..."><button class="btn btnBlue" onclick="sendMsg()">Send</button></div>
+</div>
+
+<script>
+let posts = JSON.parse(localStorage.getItem('cb_posts')||'[]');
+if(posts.length==0){
+posts=[
+{name:'Hridoy Hasan',time:'2 মিনিট আগে',text:'সবাইকে স্বাগতম Communication BD তে! ❤️ এটা আমাদের নিজেদের ফেসবুক!',img:'https://picsum.photos/600/300?1',likes:12,comments:['সেরা হইছে!','অসাধারণ 🔥']},
+{name:'Rahim Uddin',time:'১ ঘন্টা আগে',text:'খুলনা থেকে কে কে আছো? আজ বিকালে আড্ডা হবে!',img:'https://picsum.photos/600/300?2',likes:25,comments:['আমি আছি!']},
+{name:'Mim Akter',time:'৩ ঘন্টা আগে',text:'নতুন স্টোরি দিলাম, দেখে আসো সবাই 🥰',img:'https://picsum.photos/600/300?3',likes:48,comments:[]}
+]; save();
+}
+let stories=[
+{name:'+ Your Story',img:'https://picsum.photos/200/300?10'},
+{name:'Rahim',img:'https://picsum.photos/200/300?11'},
+{name:'Mim',img:'https://picsum.photos/200/300?12'},
+{name:'Sakib',img:'https://picsum.photos/200/300?13'},
+{name:'Nusrat',img:'https://picsum.photos/200/300?14'}
+];
+let users=[
+{name:'Rahim Uddin',follow:false},{name:'Mim Akter',follow:false},{name:'Sakib Hasan',follow:false},{name:'Nusrat Jahan',follow:false},{name:'Tanvir Ahmed',follow:false}
+];
+let notifs=['Rahim তোমার পোস্টে লাইক দিয়েছে ❤️','Mim তোমাকে ফলো করেছে','Sakib তোমাকে মেসেজ পাঠিয়েছে 💬','নতুন স্টোরি: Nusrat'];
+let chats={};
+let currentChat='Hridoy';
+
+function save(){localStorage.setItem('cb_posts',JSON.stringify(posts))}
+function renderStories(){
+document.getElementById('stories').innerHTML=stories.map(s=>`<div class="story" style="background-image:url(${s.img})" onclick="alert('${s.name} এর স্টোরি দেখছো!')"><span>${s.name}</span></div>`).join('');
+}
+function renderFeed(){
+document.getElementById('feed').innerHTML=posts.map((p,i)=>`
+<div class="card">
+<div class="postHead"><div class="avatar">${p.name[0]}</div><div><b>${p.name}</b><div style="font-size:12px;color:#888">${p.time} • 🌍</div></div></div>
+<p style="margin:10px 0">${p.text}</p>
+${p.img?`<img class="postImg" src="${p.img}">`:''}
+<div style="font-size:13px;color:#555">❤️ ${p.likes} লাইক • ${p.comments.length} কমেন্ট</div>
+<div class="actions">
+<button onclick="likePost(${i})">👍 Like</button>
+<button onclick="commentPost(${i})">💬 Comment</button>
+<button onclick="sharePost(${i})">↗️ Share</button>
+<button onclick="followPost('${p.name}')">➕ Follow</button>
+</div>
+<div style="font-size:13px;margin-top:6px">${p.comments.map(c=>'<div>💬 '+c+'</div>').join('')}</div>
+</div>`).join('');
+}
+function renderSuggest(){
+document.getElementById('suggest').innerHTML=users.map((u,i)=>`<div class="followRow"><div style="display:flex;gap:8px;align-items:center"><div class="avatar">${u.name[0]}</div><b style="font-size:14px">${u.name}</b></div><button class="btn ${u.follow?'btnGray':'btnBlue'}" onclick="toggleFollow(${i})">${u.follow?'Following ✓':'Follow'}</button></div>`).join('');
+}
+function renderChatList(){
+document.getElementById('chatList').innerHTML=users.map(u=>`<div class="followRow" onclick="toggleChat('${u.name}')" style="cursor:pointer"><div style="display:flex;gap:8px;align-items:center"><div class="avatar">${u.name[0]}</div>${u.name}</div><span style="color:green">●</span></div>`).join('');
+}
+function renderNotif(){
+document.getElementById('notifList').innerHTML=notifs.map(n=>`<div class="notif">${n}</div>`).join('');
+}
+function addPost(){
+let t=document.getElementById('postText').value;
+if(!t) return alert('কিছু লিখো!');
+let file=document.getElementById('postImgInput').files[0];
+if(file){
+let r=new FileReader(); r.onload=e=>{doPost(t,e.target.result);}; r.readAsDataURL(file);
+}else doPost(t,'');
+}
+function doPost(t,img){
+posts.unshift({name:'Hridoy Hasan',time:'এখনই',text:t,img:img,likes:0,comments:[]});
+save(); renderFeed(); document.getElementById('postText').value='';
+notifs.unshift('তোমার নতুন পোস্ট পাবলিশ হয়েছে ✅'); renderNotif();
+}
+function likePost(i){posts[i].likes++; save(); renderFeed();}
+function commentPost(i){let c=prompt('কমেন্ট লিখো:'); if(c){posts[i].comments.push(c); save(); renderFeed();}}
+function sharePost(i){alert('পোস্ট শেয়ার হয়ে গেছে!'); notifs.unshift('তুমি একটি পোস্ট শেয়ার করেছো'); renderNotif();}
+function toggleFollow(i){users[i].follow=!users[i].follow; renderSuggest(); if(users[i].follow){notifs.unshift('তুমি '+users[i].name+' কে ফলো করেছো'); renderNotif();}}
+function followPost(name){alert(name+' কে ফলো করেছো!');}
+function showNotif(){alert(notifs.join('\n\n')); document.getElementById('notifCount').innerText='0';}
+function toggleChat(name){
+currentChat=name; document.getElementById('chatName').innerText=name;
+document.getElementById('chatBox').style.display='flex'; renderMsgs();
+}
+function renderMsgs(){
+let msgs=chats[currentChat]||[{from:'other',text:'হাই! Communication BD তে স্বাগতম 🥰'}];
+document.getElementById('chatMsgs').innerHTML=msgs.map(m=>`<div class="msg ${m.from=='me'?'me':''}">${m.text}</div>`).join('');
+}
+function sendMsg(){
+let inp=document.getElementById('chatInput'); if(!inp.value) return;
+if(!chats[currentChat]) chats[currentChat]=[{from:'other',text:'হাই!'}];
+chats[currentChat].push({from:'me',text:inp.value});
+let v=inp.value; inp.value=''; renderMsgs();
+setTimeout(()=>{chats[currentChat].push({from:'other',text:'ঠিক আছে, '+v+' 😊'}); renderMsgs();},800);
+}
+renderStories(); renderFeed(); renderSuggest(); renderChatList(); renderNotif();
+</script>
 </body>
 </html>
